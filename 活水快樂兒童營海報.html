@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026活水快樂兒童營</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', '微軟正黑體', sans-serif;
+    background: #e8e8e8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 12px;
+  }
+
+  /* 編輯提示工具列 */
+  .toolbar {
+    width: 794px;
+    background: #1e293b;
+    color: #94a3b8;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .toolbar strong { color: #f1f5f9; }
+  .toolbar .tip { display: flex; align-items: center; gap: 5px; }
+  .toolbar .tip kbd {
+    background: #334155;
+    color: #e2e8f0;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-family: monospace;
+    border: 1px solid #475569;
+  }
+  .toolbar .print-btn {
+    margin-left: auto;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .toolbar .print-btn:hover { background: #2563eb; }
+
+  .poster {
+    width: 794px;
+    min-height: 1123px;
+    background: #fffdf5;
+    position: relative;
+    overflow: hidden;
+    padding: 30px 40px 30px 40px;
+    border: 3px dashed #f0b429;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  /* 格子底紋 */
+  .poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,200,200,0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,200,200,0.2) 1px, transparent 1px);
+    background-size: 28px 28px;
+    z-index: 0;
+  }
+
+  .content { position: relative; z-index: 1; }
+
+  /* 可編輯樣式 */
+  [contenteditable] {
+    outline: none;
+    cursor: text;
+    border-radius: 4px;
+    transition: background 0.15s, box-shadow 0.15s;
+  }
+  [contenteditable]:hover {
+    background: rgba(59,130,246,0.08) !important;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.25);
+  }
+  [contenteditable]:focus {
+    background: rgba(59,130,246,0.12) !important;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.5);
+  }
+  /* 漸層文字 contenteditable 特殊處理 */
+  .title-main[contenteditable]:hover,
+  .title-main[contenteditable]:focus {
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.5);
+    border-radius: 6px;
+  }
+
+  /* 裝飾角落 */
+  .deco {
+    position: absolute;
+    z-index: 2;
+    font-size: 56px;
+    line-height: 1;
+    cursor: default;
+  }
+  .deco-tl { top: 10px; left: 10px; transform: rotate(-15deg); }
+  .deco-tr { top: 8px; right: 14px; transform: rotate(10deg); font-size: 48px; }
+  .deco-bl { bottom: 60px; left: 12px; transform: rotate(15deg); font-size: 42px; }
+  .deco-br { bottom: 55px; right: 10px; transform: rotate(-10deg); font-size: 52px; }
+  .deco-ml { top: 42%; left: 6px; transform: rotate(5deg); font-size: 38px; }
+  .deco-mr { top: 38%; right: 4px; transform: rotate(-8deg); font-size: 44px; }
+
+  /* 標題區 */
+  .header { text-align: center; padding: 10px 60px 0; }
+
+  .year-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #a78bfa, #818cf8);
+    color: white;
+    font-size: 38px;
+    font-weight: 900;
+    padding: 4px 28px;
+    border-radius: 50px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    box-shadow: 3px 3px 0 #6d5fb5;
+  }
+
+  .title-main {
+    font-size: 56px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #f97316, #eab308, #22c55e, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+    filter: drop-shadow(2px 3px 0px rgba(0,0,0,0.12));
+    letter-spacing: 3px;
+  }
+
+  .theme-tag {
+    display: inline-block;
+    background: #fef08a;
+    border: 2.5px solid #eab308;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #78350f;
+    padding: 3px 20px;
+    margin-top: 4px;
+    letter-spacing: 2px;
+  }
+
+  /* 資訊卡片 */
+  .info-cards {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 20px 10px;
+    flex-wrap: wrap;
+  }
+
+  .info-card {
+    background: white;
+    border-radius: 16px;
+    padding: 8px 16px;
+    text-align: center;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.08);
+    border: 2px solid #e5e7eb;
+    min-width: 120px;
+    flex: 1;
+  }
+
+  .info-card .icon { font-size: 22px; margin-bottom: 2px; }
+  .info-card .label {
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .info-card .value {
+    font-size: 16px;
+    font-weight: 900;
+    color: #1f2937;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
+  .info-card.date-card { border-color: #f97316; }
+  .info-card.date-card .value { color: #ea580c; font-size: 18px; }
+  .info-card.time-card { border-color: #3b82f6; }
+  .info-card.time-card .value { color: #2563eb; }
+  .info-card.place-card { border-color: #22c55e; }
+  .info-card.place-card .value { color: #16a34a; font-size: 15px; }
+  .info-card.target-card { border-color: #a855f7; }
+  .info-card.target-card .value { color: #9333ea; }
+
+  /* 課表 */
+  .schedule-wrapper {
+    margin: 8px 10px 10px;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.08);
+    border: 2px solid #e5e7eb;
+  }
+
+  .schedule-title {
+    background: linear-gradient(135deg, #f97316, #fb923c);
+    color: white;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 900;
+    padding: 8px;
+    letter-spacing: 3px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead tr { background: linear-gradient(135deg, #fef9c3, #fef08a); }
+  thead th {
+    padding: 8px 6px;
+    font-weight: 900;
+    color: #78350f;
+    font-size: 15px;
+    border-right: 1px solid #e5e7eb;
+    text-align: center;
+  }
+  thead th:last-child { border-right: none; }
+
+  tbody tr { border-bottom: 1px solid #f3f4f6; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: #fafafa; }
+
+  td {
+    padding: 8px 10px;
+    border-right: 1px solid #e5e7eb;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.5;
+    color: #374151;
+    font-weight: 500;
+  }
+  td:last-child { border-right: none; }
+  td.time-col {
+    font-weight: 700;
+    color: #6b7280;
+    font-size: 13px;
+    white-space: nowrap;
+    background: #f9fafb;
+    width: 120px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 1px;
+  }
+  .tag-orange { background: #ffedd5; color: #c2410c; }
+  .tag-blue   { background: #dbeafe; color: #1d4ed8; }
+  .tag-green  { background: #dcfce7; color: #15803d; }
+  .tag-purple { background: #f3e8ff; color: #7e22ce; }
+  .tag-yellow { background: #fef9c3; color: #92400e; }
+  .tag-pink   { background: #fce7f3; color: #be185d; }
+
+  .highlight-cell {
+    background: #fff7ed !important;
+    font-weight: 900;
+    color: #c2410c;
+  }
+
+  /* 主辦單位 */
+  .organizer {
+    margin: 10px 10px 6px;
+    background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+    border-radius: 14px;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid #93c5fd;
+  }
+  .organizer-icon { font-size: 24px; }
+  .organizer-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e40af;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  /* 報名資訊 */
+  .reg-bar {
+    margin: 0 10px 8px;
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border-radius: 14px;
+    padding: 8px 20px;
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #86efac;
+    flex-wrap: wrap;
+  }
+  .reg-item { text-align: center; }
+  .reg-label { font-size: 11px; color: #6b7280; font-weight: 700; letter-spacing: 1px; }
+  .reg-value { font-size: 15px; font-weight: 900; color: #15803d; }
+
+  .wave-footer {
+    text-align: center;
+    font-size: 11px;
+    color: #9ca3af;
+    padding: 4px;
+    letter-spacing: 1px;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .toolbar { display: none; }
+    .poster { box-shadow: none; border: none; width: 100%; min-height: auto; }
+    [contenteditable]:hover, [contenteditable]:focus {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 工具列 -->
+<div class="toolbar">
+  <strong>✏️ 可直接點擊任何文字編輯</strong>
+  <span class="tip">表格儲存格也可以點擊修改</span>
+  <span class="tip"><kbd>Enter</kbd> 換行</span>
+  <span class="tip"><kbd>Ctrl+Z</kbd> 復原</span>
+  <button class="print-btn" onclick="window.print()">🖨️ 列印 / 存PDF</button>
+</div>
+
+<div class="poster">
+  <!-- 裝飾 emoji（可點擊修改） -->
+  <div class="deco deco-tl" contenteditable="true">🦋</div>
+  <div class="deco deco-tr" contenteditable="true">🪀</div>
+  <div class="deco deco-bl" contenteditable="true">🐛</div>
+  <div class="deco deco-br" contenteditable="true">🎴</div>
+  <div class="deco deco-ml" contenteditable="true">🌻</div>
+  <div class="deco deco-mr" contenteditable="true">🪁</div>
+
+  <div class="content">
+    <!-- 標題 -->
+    <div class="header">
+      <div class="year-badge" contenteditable="true">2026年</div>
+      <div class="title-main" contenteditable="true">活水快樂兒童營</div>
+      <div class="theme-tag" contenteditable="true">✨ 活動主題：奇妙的生命 ✨</div>
+    </div>
+
+    <!-- 四格資訊卡 -->
+    <div class="info-cards">
+      <div class="info-card date-card">
+        <div class="icon">📅</div>
+        <div class="label">活動日期</div>
+        <div class="value" contenteditable="true">7月18日〜20日</div>
+      </div>
+      <div class="info-card time-card">
+        <div class="icon">🕘</div>
+        <div class="label">每日時間</div>
+        <div class="value" contenteditable="true">09:30 〜 16:00</div>
+      </div>
+      <div class="info-card place-card">
+        <div class="icon">⛪</div>
+        <div class="label">活動地點</div>
+        <div class="value" contenteditable="true">東京活水基督教會</div>
+      </div>
+      <div class="info-card target-card">
+        <div class="icon">👧🏻</div>
+        <div class="label">參加對象</div>
+        <div class="value" contenteditable="true">國小學生（及朋友）</div>
+      </div>
+    </div>
+
+    <!-- 課表 -->
+    <div class="schedule-wrapper">
+      <div class="schedule-title" contenteditable="true">📋 三天活動流程</div>
+      <table>
+        <thead>
+          <tr>
+            <th contenteditable="true">時間</th>
+            <th contenteditable="true">7/18（六）</th>
+            <th contenteditable="true">7/19（日）</th>
+            <th contenteditable="true">7/20（一）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-col" contenteditable="true">9:30–9:50</td>
+            <td contenteditable="true"><span class="tag tag-blue">🖊 報到</span></td>
+            <td contenteditable="true"><span class="tag tag-blue">🖊 報到</span></td>
+            <td contenteditable="true"><span class="tag tag-blue">🖊 報到</span></td>
+          </tr>
+          <tr>
+            <td class="time-col" contenteditable="true">9:50–10:10</td>
+            <td colspan="2" contenteditable="true"><span class="tag tag-yellow">🎵 詩歌歡唱</span></td>
+            <td contenteditable="true"><span class="tag tag-yellow">🎵 詩歌歡唱</span></td>
+          </tr>
+          <tr>
+            <td class="time-col" contenteditable="true">10:10–10:40</td>
+            <td contenteditable="true"><span class="tag tag-orange">📖 生命的起源</span></td>
+            <td contenteditable="true"><span class="tag tag-orange">📖 信心的挑戰</span></td>
+            <td contenteditable="true"><span class="tag tag-orange">📖 天父之子</span></td>
+          </tr>
+          <tr>
+            <td class="time-col" contenteditable="true">10:40–11:40</td>
+            <td colspan="2" contenteditable="true">
+              <span class="tag tag-pink">🎨 A組 美工才藝</span><br>
+              <span class="tag tag-purple">🎲 B組 桌遊分組</span>
+            </td>
+            <td contenteditable="true">
+              <span class="tag tag-green">💬 分享時光</span><br>
+              <span class="tag tag-yellow">🏆 頒獎</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="time-col" contenteditable="true">11:40–12:30</td>
+            <td colspan="2" contenteditable="true"><span class="tag tag-green">🍱 午餐時間</span></td>
+            <td class="highlight-cell" contenteditable="true">🎒 回家<br><small>（備有午餐）</small></td>
+          </tr>
+          <tr>
+            <td class="time-col" contenteditable="true">12:30–13:00</td>
+            <td colspan="2" contenteditable="true"><span class="tag tag-blue">😴 休息時間</span></td>
+            <td rowspan="3" style="vertical-align:middle; font-size:28px; text-align:center; color:#a3e635;" contenteditable="true">🌈<br><span style="font-size:14px; font-weight:900; color:#15803d;">期待<br>再見！</span></td>
+          </tr>
+          <tr>
+            <td class="time-col" contenteditable="true">13:00–15:30</td>
+            <td colspan="2" contenteditable="true"><span class="tag tag-purple">🏃 團體活動</span></td>
+          </tr>
+          <tr>
+            <td class="time-col" contenteditable="true">15:30–15:50</td>
+            <td contenteditable="true"><span class="tag tag-yellow">🍪 點心 &amp; 合照</span></td>
+            <td contenteditable="true"><span class="tag tag-yellow">🍪 點心時間</span></td>
+          </tr>
+          <tr>
+            <td class="time-col" contenteditable="true">15:50–16:00</td>
+            <td colspan="2" contenteditable="true"><span class="tag tag-blue">🏠 回家</span></td>
+            <td contenteditable="true"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 報名資訊 -->
+    <div class="reg-bar">
+      <div class="reg-item">
+        <div class="reg-label">📝 報名時間</div>
+        <div class="reg-value" contenteditable="true">5月10日 〜 6月30日</div>
+      </div>
+      <div class="reg-item">
+        <div class="reg-label">💴 報名費</div>
+        <div class="reg-value" contenteditable="true">¥3,000（2人以上 ¥2,500）</div>
+      </div>
+      <div class="reg-item">
+        <div class="reg-label">👨‍👩‍👧 招收名額</div>
+        <div class="reg-value" contenteditable="true">25〜30人</div>
+      </div>
+    </div>
+
+    <!-- 主辦單位 -->
+    <div class="organizer">
+      <div class="organizer-icon">🤝</div>
+      <div class="organizer-text" contenteditable="true">
+        主辦：日本東京活水基督教會・中華民國新店中央浸信會<br>
+        聯絡：喻冬牧師（東京）・郭雅美執事（台灣）
+      </div>
+    </div>
+
+    <div class="wave-footer" contenteditable="true">～ 歡迎國小學生及朋友一同參加，一起探索奇妙的生命！～</div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>活水快樂兒童營 活動手冊</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Noto Sans TC', '微軟正黑體', sans-serif;
+  background: #f0ede8;
+  color: #333;
+}
+
+/* ===== 工具列 ===== */
+.toolbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: #1e293b; color: #94a3b8;
+  padding: 8px 20px; font-size: 13px;
+  display: flex; align-items: center; gap: 16px;
+}
+.toolbar strong { color: #f1f5f9; }
+.toolbar button {
+  margin-left: auto; background: #3b82f6; color: white;
+  border: none; border-radius: 6px; padding: 5px 16px;
+  font-size: 13px; cursor: pointer; font-weight: 700;
+}
+.toolbar button:hover { background: #2563eb; }
+
+/* ===== 頁面共用 ===== */
+.page {
+  width: 794px; min-height: 1123px;
+  margin: 60px auto 20px; position: relative;
+  overflow: hidden; page-break-after: always;
+}
+
+/* ===== 封面 ===== */
+.cover {
+  background: linear-gradient(160deg, #fef9c3 0%, #fde68a 30%, #bbf7d0 70%, #bfdbfe 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 40px;
+  border: 6px solid #fbbf24;
+}
+.cover-badge {
+  background: linear-gradient(135deg, #a78bfa, #6366f1);
+  color: white; font-size: 16px; font-weight: 900;
+  padding: 6px 28px; border-radius: 50px;
+  letter-spacing: 3px; margin-bottom: 12px;
+  box-shadow: 3px 3px 0 #4338ca;
+}
+.cover-title {
+  font-size: 64px; font-weight: 900; text-align: center;
+  background: linear-gradient(135deg, #f97316, #eab308, #22c55e, #3b82f6);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.1));
+  line-height: 1.2; letter-spacing: 4px; margin-bottom: 8px;
+}
+.cover-theme {
+  background: white; border: 3px solid #fbbf24; border-radius: 50px;
+  font-size: 22px; font-weight: 700; color: #78350f;
+  padding: 6px 32px; margin: 8px 0 20px;
+  letter-spacing: 2px;
+}
+.cover-info {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; width: 100%; max-width: 580px; margin: 16px 0;
+}
+.cover-info-card {
+  background: white; border-radius: 16px; padding: 12px 16px;
+  text-align: center; box-shadow: 3px 3px 0 rgba(0,0,0,0.08);
+}
+.cover-info-card .ci-icon { font-size: 28px; }
+.cover-info-card .ci-label { font-size: 11px; color: #9ca3af; font-weight: 700; margin: 4px 0 2px; }
+.cover-info-card .ci-value { font-size: 16px; font-weight: 900; color: #1f2937; }
+.cover-organizer {
+  margin-top: 20px; padding: 12px 24px;
+  background: rgba(255,255,255,0.7); border-radius: 14px;
+  font-size: 14px; font-weight: 700; color: #1e40af;
+  text-align: center; line-height: 1.8;
+  border: 2px solid #93c5fd;
+}
+.cover-deco { font-size: 80px; margin: 16px 0; }
+
+/* ===== 內頁共用 ===== */
+.inner-page {
+  background: #fffdf5; padding: 0;
+}
+.inner-page::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(200,200,200,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,200,200,0.15) 1px, transparent 1px);
+  background-size: 28px 28px; z-index: 0; pointer-events: none;
+}
+.page-content { position: relative; z-index: 1; padding: 32px 36px; }
+
+/* ===== 章節標題橫幅 ===== */
+.section-banner {
+  border-radius: 0;
+  padding: 18px 36px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 0;
+}
+.section-banner .sb-emoji { font-size: 36px; }
+.section-banner .sb-text { }
+.section-banner .sb-title { font-size: 28px; font-weight: 900; color: white; letter-spacing: 2px; }
+.section-banner .sb-sub { font-size: 13px; color: rgba(255,255,255,0.85); margin-top: 2px; }
+
+.banner-arts    { background: linear-gradient(135deg, #f97316, #fb923c); }
+.banner-board   { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+.banner-team1   { background: linear-gradient(135deg, #06b6d4, #0ea5e9); }
+.banner-team2   { background: linear-gradient(135deg, #10b981, #34d399); }
+.banner-bible   { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+
+/* ===== 插圖 ===== */
+.section-img {
+  width: 100%; max-height: 260px; object-fit: cover;
+  display: block;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background: white; border-radius: 16px;
+  padding: 16px 20px; margin-bottom: 14px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.06);
+  border-left: 5px solid #e5e7eb;
+}
+.card.orange { border-left-color: #f97316; }
+.card.purple { border-left-color: #8b5cf6; }
+.card.blue   { border-left-color: #3b82f6; }
+.card.green  { border-left-color: #10b981; }
+.card.yellow { border-left-color: #f59e0b; }
+.card.pink   { border-left-color: #ec4899; }
+.card.teal   { border-left-color: #06b6d4; }
+
+.card-title {
+  font-size: 16px; font-weight: 900; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.card-body { font-size: 13.5px; line-height: 1.8; color: #4b5563; }
+
+/* ===== 步驟列表 ===== */
+.steps { display: flex; flex-direction: column; gap: 6px; }
+.step {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: #f8fafc; border-radius: 10px; padding: 8px 12px;
+}
+.step-num {
+  background: #f97316; color: white;
+  font-size: 12px; font-weight: 900;
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.step-num.purple { background: #8b5cf6; }
+.step-num.blue   { background: #3b82f6; }
+.step-num.green  { background: #10b981; }
+.step-num.teal   { background: #06b6d4; }
+.step-body { font-size: 13px; line-height: 1.7; color: #374151; }
+.step-time {
+  margin-left: auto; font-size: 11px; font-weight: 700;
+  color: #9ca3af; white-space: nowrap; padding-top: 3px;
+}
+
+/* ===== 材料清單 ===== */
+.materials {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+}
+.mat-tag {
+  background: #fef3c7; border: 1.5px solid #fbbf24;
+  color: #92400e; font-size: 12px; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+}
+
+/* ===== 兩欄佈局 ===== */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.two-col-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+/* ===== 注意事項 ===== */
+.note-box {
+  background: #fef9c3; border: 2px solid #fbbf24;
+  border-radius: 12px; padding: 12px 16px; margin-top: 8px;
+}
+.note-box .note-title { font-size: 14px; font-weight: 900; color: #92400e; margin-bottom: 6px; }
+.note-box ul { padding-left: 16px; }
+.note-box li { font-size: 12.5px; color: #78350f; line-height: 1.8; }
+
+/* ===== 流程時間軸 ===== */
+.timeline { display: flex; flex-direction: column; gap: 4px; }
+.tl-item {
+  display: flex; gap: 12px; align-items: stretch;
+}
+.tl-time {
+  width: 90px; flex-shrink: 0;
+  font-size: 12px; font-weight: 700; color: #6b7280;
+  background: #f1f5f9; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 6px 4px; text-align: center;
+}
+.tl-body {
+  flex: 1; background: white; border-radius: 8px;
+  padding: 8px 12px; border-left: 4px solid #e5e7eb;
+  font-size: 13px; color: #374151; line-height: 1.6;
+}
+.tl-body.orange { border-left-color: #f97316; }
+.tl-body.purple { border-left-color: #8b5cf6; }
+.tl-body.blue   { border-left-color: #3b82f6; }
+.tl-body.green  { border-left-color: #10b981; }
+.tl-body.yellow { border-left-color: #f59e0b; }
+.tl-body strong { font-weight: 900; }
+
+/* ===== 經文卡 ===== */
+.bible-card {
+  background: linear-gradient(135deg, #fef9c3, #fef3c7);
+  border: 3px solid #fbbf24; border-radius: 20px;
+  padding: 20px 24px; text-align: center;
+  margin: 12px 0;
+}
+.bible-verse { font-size: 18px; font-weight: 900; color: #92400e; line-height: 1.8; }
+.bible-ref { font-size: 13px; color: #b45309; margin-top: 4px; }
+.bible-msg { font-size: 13px; color: #78350f; line-height: 1.8; margin-top: 10px; text-align: left; }
+
+/* ===== 頁尾 ===== */
+.page-footer {
+  position: absolute; bottom: 12px; left: 0; right: 0;
+  text-align: center; font-size: 11px; color: #d1d5db;
+  letter-spacing: 1px;
+}
+
+/* ===== 活動小卡 ===== */
+.activity-card {
+  background: white; border-radius: 14px;
+  padding: 14px; box-shadow: 3px 3px 0 rgba(0,0,0,0.07);
+  border: 2px solid #e5e7eb;
+}
+.activity-card .ac-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+}
+.ac-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.ac-orange { background: #ffedd5; }
+.ac-blue   { background: #dbeafe; }
+.ac-green  { background: #dcfce7; }
+.ac-purple { background: #f3e8ff; }
+.ac-teal   { background: #cffafe; }
+.ac-yellow { background: #fef9c3; }
+.ac-title  { font-size: 15px; font-weight: 900; }
+.ac-time   { margin-left: auto; font-size: 12px; font-weight: 700; color: #f97316; }
+.ac-body   { font-size: 12.5px; color: #4b5563; line-height: 1.7; }
+.ac-tools  { margin-top: 6px; }
+.ac-tools span {
+  display: inline-block; background: #f1f5f9;
+  font-size: 11px; padding: 2px 8px; border-radius: 10px;
+  color: #64748b; font-weight: 700; margin: 2px 2px 0 0;
+}
+
+/* ===== 頁碼 ===== */
+.pg { color: #d1d5db; font-size: 11px; }
+
+@media print {
+  .toolbar { display: none; }
+  body { background: white; }
+  .page { margin: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <strong>📖 活水快樂兒童營活動手冊</strong>
+  <span>點擊任何文字可直接編輯</span>
+  <button onclick="window.print()">🖨️ 列印 / 存PDF</button>
+</div>
+
+<!-- ═══════════════════════════════════════ 封面 -->
+<div class="page cover">
+  <div class="cover-deco">🌈☀️🕊️</div>
+  <div class="cover-badge" contenteditable="true">2026年暑假</div>
+  <div class="cover-title" contenteditable="true">活水快樂兒童營</div>
+  <div class="cover-theme" contenteditable="true">✨ 活動主題：奇妙的生命 ✨</div>
+  <div style="font-size:50px; margin:8px 0;">🦋🌻🎨🎲🏃</div>
+  <div class="cover-info">
+    <div class="cover-info-card">
+      <div class="ci-icon">📅</div>
+      <div class="ci-label">活動日期</div>
+      <div class="ci-value" contenteditable="true">2026年7月18〜20日</div>
+    </div>
+    <div class="cover-info-card">
+      <div class="ci-icon">⛪</div>
+      <div class="ci-label">活動地點</div>
+      <div class="ci-value" contenteditable="true">東京活水基督教會</div>
+    </div>
+    <div class="cover-info-card">
+      <div class="ci-icon">👧</div>
+      <div class="ci-label">參加對象</div>
+      <div class="ci-value" contenteditable="true">國小學生及朋友</div>
+    </div>
+    <div class="cover-info-card">
+      <div class="ci-icon">🕘</div>
+      <div class="ci-label">每日時間</div>
+      <div class="ci-value" contenteditable="true">09:30〜16:00</div>
+    </div>
+  </div>
+  <div class="cover-organizer" contenteditable="true">
+    主辦：日本東京活水基督教會・新店中央浸信會<br>
+    指導牧師：喻冬牧師 ・ 統籌：郭雅美執事
+  </div>
+  <div style="font-size:28px; margin-top:16px; opacity:0.5;">～ いのちの水こどもキャンプ ～</div>
+</div>
+
+<!-- ═══════════════════════════════════════ 活動總覽 -->
+<div class="page inner-page">
+  <div class="section-banner banner-arts">
+    <span class="sb-emoji">📋</span>
+    <div class="sb-text">
+      <div class="sb-title" contenteditable="true">三天活動總覽</div>
+      <div class="sb-sub" contenteditable="true">7月18日（六）・19日（日）・20日（一）</div>
+    </div>
+  </div>
+  <div class="page-content">
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:16px;">
+      <!-- Day 1 -->
+      <div class="card orange">
+        <div class="card-title">📅 7/18（六）</div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-time">9:30</div><div class="tl-body orange" contenteditable="true">報到</div></div>
+          <div class="tl-item"><div class="tl-time">9:50</div><div class="tl-body yellow" contenteditable="true">🎵 詩歌歡唱</div></div>
+          <div class="tl-item"><div class="tl-time">10:10</div><div class="tl-body orange" contenteditable="true">📖 生命的起源</div></div>
+          <div class="tl-item"><div class="tl-time">10:40</div><div class="tl-body purple" contenteditable="true">🎨 美工 / 🎲 桌遊</div></div>
+          <div class="tl-item"><div class="tl-time">11:40</div><div class="tl-body green" contenteditable="true">🍱 午餐</div></div>
+          <div class="tl-item"><div class="tl-time">12:30</div><div class="tl-body blue" contenteditable="true">😴 休息</div></div>
+          <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-body teal" contenteditable="true">🏃 團體活動</div></div>
+          <div class="tl-item"><div class="tl-time">15:30</div><div class="tl-body yellow" contenteditable="true">🍪 點心 & 合照</div></div>
+          <div class="tl-item"><div class="tl-time">15:50</div><div class="tl-body blue" contenteditable="true">🏠 回家</div></div>
+        </div>
+      </div>
+      <!-- Day 2 -->
+      <div class="card purple">
+        <div class="card-title">📅 7/19（日）</div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-time">9:30</div><div class="tl-body orange" contenteditable="true">報到</div></div>
+          <div class="tl-item"><div class="tl-time">9:50</div><div class="tl-body yellow" contenteditable="true">🎵 詩歌歡唱</div></div>
+          <div class="tl-item"><div class="tl-time">10:10</div><div class="tl-body orange" contenteditable="true">📖 信心的挑戰</div></div>
+          <div class="tl-item"><div class="tl-time">10:40</div><div class="tl-body purple" contenteditable="true">🎨 美工 / 🎲 桌遊</div></div>
+          <div class="tl-item"><div class="tl-time">11:40</div><div class="tl-body green" contenteditable="true">🍱 午餐</div></div>
+          <div class="tl-item"><div class="tl-time">12:30</div><div class="tl-body blue" contenteditable="true">😴 休息</div></div>
+          <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-body teal" contenteditable="true">🏃 團體活動</div></div>
+          <div class="tl-item"><div class="tl-time">15:30</div><div class="tl-body yellow" contenteditable="true">🍪 點心時間</div></div>
+          <div class="tl-item"><div class="tl-time">15:50</div><div class="tl-body blue" contenteditable="true">🏠 回家</div></div>
+        </div>
+      </div>
+      <!-- Day 3 -->
+      <div class="card green">
+        <div class="card-title">📅 7/20（一）</div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-time">9:30</div><div class="tl-body orange" contenteditable="true">報到</div></div>
+          <div class="tl-item"><div class="tl-time">9:50</div><div class="tl-body yellow" contenteditable="true">🎵 詩歌歡唱</div></div>
+          <div class="tl-item"><div class="tl-time">10:10</div><div class="tl-body orange" contenteditable="true">📖 天父之子</div></div>
+          <div class="tl-item"><div class="tl-time">10:40</div><div class="tl-body green" contenteditable="true">💬 分享時光</div></div>
+          <div class="tl-item"><div class="tl-time">11:10</div><div class="tl-body yellow" contenteditable="true">🏆 頒獎典禮</div></div>
+          <div class="tl-item"><div class="tl-time">11:40</div><div class="tl-body green" contenteditable="true">🎒 回家<br><small>（備有午餐）</small></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card yellow">
+      <div class="card-title">👥 師資團隊</div>
+      <div class="two-col-3">
+        <div style="text-align:center; padding:8px; background:#fef9c3; border-radius:10px;">
+          <div style="font-size:24px">👩‍🏫</div>
+          <div style="font-weight:900; font-size:14px;" contenteditable="true">郭雅美執事</div>
+          <div style="font-size:11px; color:#78350f;" contenteditable="true">故事時間主講</div>
+        </div>
+        <div style="text-align:center; padding:8px; background:#dbeafe; border-radius:10px;">
+          <div style="font-size:24px">👨‍🏫</div>
+          <div style="font-weight:900; font-size:14px;" contenteditable="true">侯之惟老師</div>
+          <div style="font-size:11px; color:#1e40af;" contenteditable="true">詩歌・團體活動</div>
+        </div>
+        <div style="text-align:center; padding:8px; background:#f3e8ff; border-radius:10px;">
+          <div style="font-size:24px">👩‍🏫</div>
+          <div style="font-weight:900; font-size:14px;" contenteditable="true">蕭宇芯老師</div>
+          <div style="font-size:11px; color:#7e22ce;" contenteditable="true">詩歌・團體活動</div>
+        </div>
+        <div style="text-align:center; padding:8px; background:#dcfce7; border-radius:10px;">
+          <div style="font-size:24px">👨‍🏫</div>
+          <div style="font-weight:900; font-size:14px;" contenteditable="true">姜丞峰老師</div>
+          <div style="font-size:11px; color:#15803d;" contenteditable="true">桌遊班</div>
+        </div>
+        <div style="text-align:center; padding:8px; background:#ffedd5; border-radius:10px;">
+          <div style="font-size:24px">👩‍🏫</div>
+          <div style="font-weight:900; font-size:14px;" contenteditable="true">王怡媗老師</div>
+          <div style="font-size:11px; color:#c2410c;" contenteditable="true">美工才藝班</div>
+        </div>
+        <div style="text-align:center; padding:8px; background:#cffafe; border-radius:10px;">
+          <div style="font-size:24px">📸</div>
+          <div style="font-weight:900; font-size:14px;" contenteditable="true">侯奐中</div>
+          <div style="font-size:11px; color:#0e7490;" contenteditable="true">詩歌・攝影記錄</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">活水快樂兒童營 活動手冊 2026</div>
+</div>
+
+<!-- ═══════════════════════════════════════ 中文活動海報 -->
+<div class="page" style="background:#fff; display:flex; align-items:center; justify-content:center; padding:0;">
+  <img src="活動海報chatgpt 中文版.png"
+       style="max-width:100%; max-height:1123px; object-fit:contain; display:block;">
+</div>
+
+<!-- ═══════════════════════════════════════ 日文活動海報 -->
+<div class="page" style="background:#fff; display:flex; align-items:center; justify-content:center; padding:0;">
+  <img src="活動海報chatgpt 日文版(2).png"
+       style="max-width:100%; max-height:1123px; object-fit:contain; display:block;">
+</div>
+
+<!-- ═══════════════════════════════════════ 美術才藝班 -->
+<div class="page inner-page">
+  <div class="section-banner banner-arts">
+    <span class="sb-emoji">🎨</span>
+    <div class="sb-text">
+      <div class="sb-title" contenteditable="true">美術才藝班</div>
+      <div class="sb-sub" contenteditable="true">Arts & Crafts ｜ 7月18日 & 19日 ｜ 負責老師：王怡媗</div>
+    </div>
+  </div>
+  <img src="generated/handbook_arts_20260424_221702.png" class="section-img" alt="美術才藝插圖">
+  <div class="page-content">
+
+    <!-- 作品一 -->
+    <div class="card orange" style="margin-bottom:12px;">
+      <div class="card-title" style="color:#ea580c;">🌸 作品一：花朵相框（7/18）</div>
+      <div style="display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start;">
+        <div style="background:#fff7ed; border-radius:10px; padding:10px; min-width:120px; text-align:center;">
+          <div style="font-size:11px; color:#9ca3af; margin-bottom:4px;">⏱ 製作時間</div>
+          <div style="font-weight:900; font-size:18px; color:#ea580c;" contenteditable="true">約 60 分鐘</div>
+        </div>
+        <div>
+          <div style="font-size:13px; color:#4b5563; line-height:1.7;" contenteditable="true">
+            學習立體黏土造型技巧，探索色彩搭配，完成可吊掛的個人化相框藝術作品。用瓦楞紙製作相框骨架，以輕黏土捏製藤蔓、葉片與花球裝飾，加上鐵絲掛鉤，完成屬於自己的獨特相框！
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <div style="font-size:12px; font-weight:700; color:#9ca3af; margin-bottom:4px;">📦 所需材料</div>
+        <div class="materials">
+          <span class="mat-tag">瓦楞紙 ×2</span>
+          <span class="mat-tag">輕黏土（多色）</span>
+          <span class="mat-tag">保麗龍球</span>
+          <span class="mat-tag">細鐵絲</span>
+          <span class="mat-tag">黑色卡紙</span>
+          <span class="mat-tag">剪刀</span>
+          <span class="mat-tag">白膠</span>
+          <span class="mat-tag">塑膠墊板</span>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <div style="font-size:12px; font-weight:700; color:#9ca3af; margin-bottom:6px;">🔢 製作步驟</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-body" contenteditable="true">【引導欣賞】展示成品，介紹瓦楞紙特性及輕黏土使用方式，示範捏製葉片與藤蔓</div><div class="step-time">5'</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body" contenteditable="true">【製作相框骨架】裁成 18×22 cm 外框，中間留出照片開口（約 8×12 cm）</div><div class="step-time">8'</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body" contenteditable="true">【組合相框】黑色背板黏合框體背面，留兩側開口供插入照片，靜置待乾</div><div class="step-time">5'</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-body" contenteditable="true">【製作掛鉤】取細鐵絲折成 U 形掛環，插入相框頂端瓦楞紙縫隙固定</div><div class="step-time">5'</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-body" contenteditable="true">【捏製藤蔓與葉片】綠色輕黏土搓成長條藤蔓，捏出葉片（可壓出葉脈紋路），做 4–6 片備用</div><div class="step-time">12'</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-body" contenteditable="true">【製作花球裝飾】各色輕黏土捏成小花形狀，逐一貼附於保麗龍球表面，布滿立體小花</div><div class="step-time">12'</div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-body" contenteditable="true">【黏貼裝飾】藤蔓與葉片沿框角排列固定，花球貼於顯眼處</div><div class="step-time">8'</div></div>
+          <div class="step"><div class="step-num">8</div><div class="step-body" contenteditable="true">【展示分享】介紹作品設計巧思，拍照留念，老師給予正向鼓勵</div><div class="step-time">5'</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">美術才藝班 ｜ 活水快樂兒童營 2026</div>
+</div>
+
+<!-- ═══════════════════════════════════════ 美術才藝班 作品二 -->
+<div class="page inner-page">
+  <div class="section-banner banner-arts">
+    <span class="sb-emoji">🖌️</span>
+    <div class="sb-text">
+      <div class="sb-title" contenteditable="true">美術才藝班・作品二</div>
+      <div class="sb-sub" contenteditable="true">Arts & Crafts ｜ 7月19日 ｜ 負責老師：王怡媗</div>
+    </div>
+  </div>
+  <div class="page-content">
+    <div class="card orange">
+      <div class="card-title" style="color:#ea580c;">🐛 作品二：毛毛蟲木製筆筒（7/19）</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:10px;">
+        <div style="background:#fff7ed; border-radius:10px; padding:10px;">
+          <div style="font-size:11px; color:#9ca3af;">⏱ 製作時間</div>
+          <div style="font-weight:900; font-size:16px; color:#ea580c;" contenteditable="true">約 60 分鐘</div>
+        </div>
+        <div style="background:#fff7ed; border-radius:10px; padding:10px;">
+          <div style="font-size:11px; color:#9ca3af;">📐 成品尺寸</div>
+          <div style="font-weight:900; font-size:14px; color:#ea580c;" contenteditable="true">12.5×6.5×12.6 cm</div>
+        </div>
+      </div>
+      <div style="font-size:13px; color:#4b5563; line-height:1.7; margin-bottom:10px;" contenteditable="true">
+        使用雷射預切造型木片（空白半成品），先用壓克力顏料彩繪毛毛蟲圖案，再以卡榫組裝成立體蘋果筆筒。學習木製卡榫拼裝邏輯，訓練細膩上色技巧！
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="font-size:12px; font-weight:700; color:#9ca3af; margin-bottom:4px;">📦 所需材料（材料包內含）</div>
+        <div class="materials">
+          <span class="mat-tag">木製預切零件材料包</span>
+          <span class="mat-tag">木工白膠（已含）</span>
+          <span class="mat-tag">砂紙（已含）</span>
+          <span class="mat-tag">壓克力顏料 6 色</span>
+          <span class="mat-tag">水彩筆（需自備）</span>
+          <span class="mat-tag">調色盤</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px; font-weight:700; color:#9ca3af; margin-bottom:6px;">🔢 製作步驟</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-body" contenteditable="true">【認識材料包】認識蘋果側板、前後板、蘋果梗與葉片、底板，老師示範組裝方向與卡榫位置</div><div class="step-time">5'</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body" contenteditable="true">【打磨木片】砂紙輕磨各木片邊緣，使表面光滑便於上色</div><div class="step-time">5'</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body" contenteditable="true">【彩繪主體蘋果板】紅色壓克力顏料塗滿蘋果主體板，可塗兩層加深色彩，每層間待乾</div><div class="step-time">12'</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-body" contenteditable="true">【彩繪毛毛蟲圖案】在主體板刻線區域，依序塗上毛毛蟲各節（綠＋黃交替）、頭部表情</div><div class="step-time">12'</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-body" contenteditable="true">【彩繪細節零件】蘋果梗塗棕色，葉片塗深綠色，底部小花圖案自由填色</div><div class="step-time">6'</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-body" contenteditable="true">【靜置待乾】所有木片塗色完成後平放靜置（約 5 分鐘），利用此時整理工具</div><div class="step-time">5'</div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-body" contenteditable="true">【卡榫組裝】依說明圖順序，將底板、側板、前後板依卡榫插合，完成立體結構；插上梗與葉片</div><div class="step-time">8'</div></div>
+          <div class="step"><div class="step-num">8</div><div class="step-body" contenteditable="true">【展示分享】互相欣賞完成的筆筒，討論可以放哪些文具，拍照記錄</div><div class="step-time">7'</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="note-box">
+      <div class="note-title">⚠️ 教師注意事項</div>
+      <ul>
+        <li contenteditable="true">材料包不含顏料與畫筆！請提前自備壓克力顏料（多色）、水彩筆與調色盤</li>
+        <li contenteditable="true">壓克力顏料乾燥後不易洗去，確保學生穿著舊衣或備有圍裙，桌面鋪報紙保護</li>
+        <li contenteditable="true">彩繪時先塗大面積底色待乾，再疊加細節與毛毛蟲圖案，效果更佳</li>
+        <li contenteditable="true">卡榫組裝若遇鬆動，用少量木工白膠補強即可</li>
+      </ul>
+    </div>
+  </div>
+  <div class="page-footer">美術才藝班 ｜ 活水快樂兒童營 2026</div>
+</div>
+
+<!-- ═══════════════════════════════════════ 桌遊班 -->
+<div class="page inner-page">
+  <div class="section-banner banner-board">
+    <span class="sb-emoji">🎲</span>
+    <div class="sb-text">
+      <div class="sb-title" contenteditable="true">桌遊才藝班</div>
+      <div class="sb-sub" contenteditable="true">Board Games ｜ 7月18日 & 19日 ｜ 設計：姜丞峰老師</div>
+    </div>
+  </div>
+  <img src="generated/handbook_boardgame_20260424_221705.png" class="section-img" alt="桌遊插圖">
+  <div class="page-content">
+
+    <div class="card purple" style="margin-bottom:10px;">
+      <div class="card-title" style="color:#7e22ce;">💡 活動理念</div>
+      <div class="card-body" contenteditable="true">
+        挑選兩款互動性高、能跨越語言隔閡的創意桌遊。融入社會情緒學習（SEL）技巧，讓福音與真理自然流露在遊戲與人際互動中。不只是玩，更納入經文分享與代禱祝福，讓上帝的愛進入新朋友的心中。
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:10px;">
+      <div style="background:#f8f4ff; border-radius:12px; padding:4px; border:2px solid #c4b5fd;">
+        <div style="padding:10px 14px;">
+          <div style="font-size:15px; font-weight:900; color:#6d28d9; margin-bottom:6px;">⏰ 活動流程（共 60 分鐘）</div>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-time">10:30<br>10 min</div><div class="tl-body purple" contenteditable="true">自我介紹・活動目的・遊戲規則解說</div></div>
+            <div class="tl-item"><div class="tl-time">10:40<br>30 min</div><div class="tl-body purple" contenteditable="true">分組遊玩桌遊</div></div>
+            <div class="tl-item"><div class="tl-time">11:10<br>10 min</div><div class="tl-body purple" contenteditable="true">小組分享（結合破冰問題）</div></div>
+            <div class="tl-item"><div class="tl-time">11:20<br>5 min</div><div class="tl-body yellow" contenteditable="true">📖 經文與真理分享</div></div>
+            <div class="tl-item"><div class="tl-time">11:25<br>5 min</div><div class="tl-body green" contenteditable="true">🙏 代禱與祝福時間</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- 遊戲一 -->
+      <div class="activity-card">
+        <div class="ac-header">
+          <div class="ac-icon ac-purple">🃏</div>
+          <div>
+            <div class="ac-title" contenteditable="true">妙語說書人 Dixit</div>
+            <div style="font-size:11px; color:#9ca3af;">Day 1 第一組 / Day 2 第二組</div>
+          </div>
+        </div>
+        <div class="ac-body" contenteditable="true">
+          每回合由「說書人」挑選一張圖畫卡，用故事、句話或詞語形容它；其他玩家選最符合的卡片，投票猜測說書人的牌。圖案豐富有想像空間，鼓勵害羞孩子勇敢表達！
+        </div>
+        <div style="margin-top:8px; padding:8px; background:#faf5ff; border-radius:8px; border-left:3px solid #8b5cf6;">
+          <div style="font-size:11px; font-weight:700; color:#6d28d9; margin-bottom:3px;">📖 經文</div>
+          <div style="font-size:12px; color:#4b5563;" contenteditable="true">「神就照著自己的形像造人，乃是照著他的形像造男造女。神看著一切所造的都甚好。」（創世記 1:27,31）</div>
+        </div>
+      </div>
+      <!-- 遊戲二 -->
+      <div class="activity-card">
+        <div class="ac-header">
+          <div class="ac-icon ac-blue">✏️</div>
+          <div>
+            <div class="ac-title" contenteditable="true">傳情畫意 Telestrations</div>
+            <div style="font-size:11px; color:#9ca3af;">Day 1 第二組 / Day 2 第一組</div>
+          </div>
+        </div>
+        <div class="ac-body" contenteditable="true">
+          「畫畫版的傳話遊戲」。寫題目→畫圖→猜→畫圖→再猜……直到畫冊傳回自己手中。遊戲精華在「傳錯話」的過程！即使不擅長畫畫，也能成為全場焦點，在大笑中建立關係。
+        </div>
+        <div style="margin-top:8px; padding:8px; background:#eff6ff; border-radius:8px; border-left:3px solid #3b82f6;">
+          <div style="font-size:11px; font-weight:700; color:#1d4ed8; margin-bottom:3px;">📖 經文</div>
+          <div style="font-size:12px; color:#4b5563;" contenteditable="true">「要常常喜樂，不住地禱告，凡事謝恩；因為這是神在基督耶穌裡向你們所定的旨意。」（帖前 5:16-18）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">桌遊才藝班 ｜ 活水快樂兒童營 2026</div>
+</div>
+
+<!-- ═══════════════════════════════════════ 團康第一天 -->
+<div class="page inner-page">
+  <div class="section-banner banner-team1">
+    <span class="sb-emoji">🏃</span>
+    <div class="sb-text">
+      <div class="sb-title" contenteditable="true">團體活動 第一天</div>
+      <div class="sb-sub" contenteditable="true">7月18日（六）13:00〜15:30 ｜ 負責：侯之惟・蕭宇芯老師</div>
+    </div>
+  </div>
+  <img src="generated/handbook_game1_20260424_221753.png" class="section-img" alt="團康第一天插圖">
+  <div class="page-content">
+    <div class="two-col">
+      <div class="activity-card">
+        <div class="ac-header">
+          <div class="ac-icon ac-yellow">🎵</div>
+          <div class="ac-title" contenteditable="true">一、速食之歌</div>
+          <div class="ac-time">20 min</div>
+        </div>
+        <div class="ac-body" contenteditable="true">透過速食之歌帶領孩子唱唱跳跳，倆倆一隊進行活動熱身，讓孩子快速進入活動狀態！</div>
+        <div class="ac-tools"><span>🎸 吉他</span><span>🎤 麥克風</span></div>
+      </div>
+      <div class="activity-card">
+        <div class="ac-header">
+          <div class="ac-icon ac-teal">👼</div>
+          <div class="ac-title" contenteditable="true">二、天堂地獄人間</div>
+          <div class="ac-time">40 min</div>
+        </div>
+        <div class="ac-body" contenteditable="true">場地上畫三條線代表天堂、人間、地獄。主持人隨機發號施令，所有人依據指令站到對應線上，出錯者淘汰！進階版可改成 O/X 搶答。</div>
+        <div class="ac-tools"><span>🎨 三色膠帶</span></div>
+      </div>
+      <div class="activity-card">
+        <div class="ac-header">
+          <div class="ac-icon ac-green">💰</div>
+          <div class="ac-title" contenteditable="true">三、零錢大作戰</div>
+          <div class="ac-time">20 min</div>
+        </div>
+        <div class="ac-body" contenteditable="true">每位小朋友依年齡充當不同價值錢幣（100、500、1000）。主持人隨機喊一個數字，小朋友必須湊到該價格才算過關，反之淘汰！</div>
+        <div class="ac-tools"><span>無需道具</span></div>
+      </div>
+      <div class="activity-card">
+        <div class="ac-header">
+          <div class="ac-icon ac-orange">🐉</div>
+          <div class="ac-title" contenteditable="true">四、毒龍潭</div>
+          <div class="ac-time">40 min</div>
+        </div>
+        <div class="ac-body" contenteditable="true">設置起點及終點，發給孩子們數個塑膠墊。所有孩子從起點前往終點，只能踩在塑膠墊上，踩到地上淘汰。進階：無人踩著的墊子會被收走！</div>
+        <div class="ac-tools"><span>🟦 塑膠片數個</span><span>封箱膠</span></div>
+      </div>
+    </div>
+    <div class="note-box" style="margin-top:10px;">
+      <div class="note-title">💡 帶領小技巧</div>
+      <ul>
+        <li contenteditable="true">毒龍潭過程中引導孩子討論合作策略，培養團隊合作精神</li>
+        <li contenteditable="true">零錢大作戰可加入數學計算，讓孩子在遊戲中學習加減法</li>
+        <li contenteditable="true">中場休息 10 分鐘：提供點心和飲水</li>
+      </ul>
+    </div>
+  </div>
+  <div class="page-footer">團體活動 第一天 ｜ 活水快樂兒童營 2026</div>
+</div>
+
+<!-- ═══════════════════════════════════════ 團康第二天 -->
+<div class="page inner-page">
+  <div class="section-banner banner-team2">
+    <span class="sb-emoji">🤝</span>
+    <div class="sb-text">
+      <div class="sb-title" contenteditable="true">團體活動 第二天</div>
+      <div class="sb-sub" contenteditable="true">7月19日（日）13:00〜15:30 ｜ 負責：侯之惟・蕭宇芯老師</div>
+    </div>
+  </div>
+  <img src="generated/handbook_game2_20260424_221754.png" class="section-img" alt="團康第二天插圖">
+  <div class="page-content">
+    <div class="two-col">
+      <div class="activity-card">
+        <div class="ac-header">
+          <div class="ac-icon ac-yellow">🎵</div>
+          <div class="ac-title" contenteditable="true">一、Rambo</div>
+          <div class="ac-time">20 min</div>
+        </div>
+        <div class="ac-body" contenteditable="true">透過 Rambo 歌帶領孩子唱唱跳跳，進行活動熱身！讓孩子在歡笑中迎接第二天的精彩活動。</div>
+        <div class="ac-tools"><span>🎸 吉他</span><span>🎤 麥克風</span></div>
+      </div>
+      <div class="activity-card">
+        <div class="ac-header">
+          <div class="ac-icon ac-green">🤲</div>
+          <div class="ac-title" contenteditable="true">二、同心起立</div>
+          <div class="ac-time">30 min</div>
+        </div>
+        <div class="ac-body" contenteditable="true">讓孩子倆倆面對面坐下，手拉手互助一同站立。人數逐漸增加，直到全體孩子一同起立！引導孩子討論如何更容易完成，培養團隊默契。</div>
+        <div class="ac-tools"><span>無需道具</span></div>
+      </div>
+      <div class="activity-card">
+        <div class="ac-header">
+          <div class="ac-icon ac-orange">⚔️</div>
+          <div class="ac-title" contenteditable="true">三、攻城拔寨</div>
+          <div class="ac-time">30 min</div>
+        </div>
+        <div class="ac-body" contenteditable="true">分成兩隊，場中設立彎曲路徑，各派代表行走，相遇後猜拳決勝負。贏的繼續前進，輸的換下一位從大本營出發，直到有一方抵達對方大本營！</div>
+        <div class="ac-tools"><span>封箱膠（畫路徑）</span></div>
+      </div>
+      <div class="activity-card">
+        <div class="ac-header">
+          <div class="ac-icon ac-blue">🙈</div>
+          <div class="ac-title" contenteditable="true">四、盲人摸象</div>
+          <div class="ac-time">40 min</div>
+        </div>
+        <div class="ac-body" contenteditable="true">孩子們戴上眼罩分散在場地內，關主於地上放置一條繩子，讓孩子尋找，找到後必須所有人都拉住繩子才算成功。進階：禁止說話，或圍成指定形狀！</div>
+        <div class="ac-tools"><span>😷 眼罩數個</span><span>🪢 童軍繩 2 條</span></div>
+      </div>
+    </div>
+    <div class="note-box" style="margin-top:10px;">
+      <div class="note-title">💡 帶領小技巧</div>
+      <ul>
+        <li contenteditable="true">盲人摸象過程中引導孩子討論溝通與信任，連結信仰中對神的信靠</li>
+        <li contenteditable="true">同心起立可從 2 人開始，逐步增加至 4、6、8 人，最後全體挑戰</li>
+        <li contenteditable="true">中場休息 10 分鐘：提供點心和飲水</li>
+      </ul>
+    </div>
+  </div>
+  <div class="page-footer">團體活動 第二天 ｜ 活水快樂兒童營 2026</div>
+</div>
+
+
+</body>
+</html>
